@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Book Your Date — After the Beep Studio</title>
+<meta name="description" content="Check availability, choose your package and add-ons, and hold your date with a secure deposit." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+<!--
+  SQUARE WEB PAYMENTS SDK
+  Use the sandbox script while testing, then switch to the production
+  script (https://web.squarecdn.com/v1/square.js) when you go live.
+  See README.md for the full Square setup walkthrough.
+-->
+<script src="https://sandbox.web.squarecdn.com/v1/square.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-row">
+    <a href="index.html"><img src="assets/logo-red-on-white.png" alt="After the Beep Studio" class="brand-logo" /></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html" data-page="index.html">Home</a>
+      <a href="services.html" data-page="services.html">Services</a>
+      <a href="add-ons.html" data-page="add-ons.html">Add-Ons</a>
+      <a href="contact.html" data-page="contact.html">Contact</a>
+      <a href="booking.html" data-page="booking.html" class="btn btn-primary nav-cta">Check Your Date</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main>
+  <section style="padding-top:56px;padding-bottom:14px">
+    <div class="container section-head">
+      <div class="eyebrow"><span class="rec-dot"></span> Booking</div>
+      <h1 style="font-size:clamp(2.2rem,5vw,3.2rem)">Press play. Check your date.</h1>
+      <p>Pick an open date on the tape, choose your package and add-ons, and hold it with a deposit — the rest is due before the big day.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:6px">
+    <div class="container booking-grid">
+      <div>
+        <div class="cal-wrap">
+          <div class="cal-screen" id="booking-calendar"></div>
+        </div>
+        <div class="selected-date-banner">Selected date: <strong id="summary-date">Not selected yet</strong></div>
+
+        <h3 class="mt-32">1. Choose your package</h3>
+        <div class="grid-cards" id="package-options" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div>
+
+        <h3 class="mt-32">2. Add extras (optional)</h3>
+        <div class="form-panel" id="addon-list"></div>
+      </div>
+
+      <div>
+        <form id="booking-form" class="form-panel" novalidate>
+          <h3>3. Your details</h3>
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input id="fullName" name="fullName" type="text" required autocomplete="name" />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" required autocomplete="tel" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="eventType">Event type</label>
+            <select id="eventType" name="eventType" required>
+              <option value="">Select one</option>
+              <option>Wedding</option>
+              <option>Corporate / brand event</option>
+              <option>Birthday / milestone party</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="venue">Venue / location</label>
+            <input id="venue" name="venue" type="text" placeholder="Venue name & city" />
+          </div>
+          <div class="field">
+            <label for="notes">Anything else we should know?</label>
+            <textarea id="notes" name="notes" placeholder="Guest count, timing, special requests…"></textarea>
+          </div>
+
+          <h3 class="mt-32">4. Order summary</h3>
+          <div class="summary-line"><span id="summary-package">—</span><span id="summary-package-price">$0.00</span></div>
+          <div class="summary-line"><span>Add-ons</span><span id="summary-addons-price">$0.00</span></div>
+          <div class="summary-line total"><span>Total</span><span id="summary-total">$0.00</span></div>
+          <p class="summary-note">Deposit due today (<span id="deposit-pct"></span>): <strong><span id="summary-deposit">$0.00</span></strong> · Balance due before your event: <span id="summary-balance">$0.00</span></p>
+
+          <h3 class="mt-32">5. Pay deposit</h3>
+          <div id="square-card-container"></div>
+          <button id="pay-button" type="submit" class="btn btn-primary btn-block" disabled>Pay deposit &amp; hold my date</button>
+          <div id="pay-status" class="pay-status" role="status"></div>
+          <p class="summary-note mt-32">Payments are processed securely by Square. We never see or store your card details.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img src="assets/logo-cream-on-red.png" alt="After the Beep Studio" style="height:44px;width:auto;margin-bottom:14px" />
+        <p>Some calls are worth keeping. Better yet, on video.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="services.html">Services &amp; Packages</a></li>
+          <li><a href="add-ons.html">Add-Ons</a></li>
+          <li><a href="booking.html">Booking</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Say hello</h4>
+        <ul id="footer-contact"></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> After the Beep Studio. All rights reserved.</span>
+      <span>Toronto &amp; the GTA</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("deposit-pct").textContent = Math.round(SITE_DATA.depositRate * 100) + "%";
+  document.getElementById("footer-contact").innerHTML = `
+    <li><a href="mailto:${SITE_DATA.brand.email}">${SITE_DATA.brand.email}</a></li>
+    <li><a href="${SITE_DATA.brand.instagramUrl}" target="_blank" rel="noopener">${SITE_DATA.brand.instagram}</a></li>
+  `;
+</script>
+<script src="js/calendar.js"></script>
+<script src="js/booking.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

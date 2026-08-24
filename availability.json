@@ -1,0 +1,5 @@
+{
+  "_comment": "Add a date string (YYYY-MM-DD) here every time a booking is confirmed. The calendar on booking.html reads this file to grey out dates. This is a simple file-based list meant for a small volume of bookings — see README.md for notes on upgrading to a database if you outgrow it.",
+  "bookedDates": [],
+  "blockedDates": []
+}
